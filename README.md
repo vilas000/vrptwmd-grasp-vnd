@@ -177,6 +177,13 @@ do LNS e 9.314 do ILS.
   (arrependimento) e 15,53 (Clarke & Wright). Uma única passada do VND já leva os três para perto
   de 9,72–9,76.
 
+Um estudo de ablação (12 instâncias, 3 sementes, 20 s; `scripts/run_ablation.sh`) mostra que a
+eliminação de rota é o componente mais importante. Sem ela, o custo sobe 1,68%; sem a ejeção, sobe
+1,39%. Usar só o construtivo com arrependimento foi 0,91% melhor que a alternância padrão.
+
+O relatório completo, em LaTeX e PDF, está em `relatorio/`. As tabelas e figuras são geradas por
+`scripts/report_tables.py` e `scripts/report_figures.py`.
+
 Tabelas completas, por instância e por construtivo, estão em `results/resumo_t60.md`. Os dados brutos
 estão em `results/grasp_t60.csv` e `results/constructives.csv`, e as soluções em
 `results/solutions_t60/`.

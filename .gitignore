@@ -3,3 +3,10 @@ checker
 test_segments
 check_instances
 *.o
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz
