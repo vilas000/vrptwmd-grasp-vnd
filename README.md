@@ -148,7 +148,38 @@ Para usar o mesmo tempo do artigo de comparação (600 s por execução):
 
 ## Resultados
 
-Ver `results/resumo_t60.md`.
+Protocolo: 56 instâncias × 5 sementes × 60 s por execução, num Intel Xeon de 2,1 GHz, um núcleo por
+execução. As 280 soluções foram conferidas pelo verificador independente e todas são viáveis. O artigo
+de comparação (Álvarez & Munari, 2016) usou 600 s por execução num Intel Core i7 de 3,4 GHz, ou seja,
+cerca de 10 vezes mais tempo, numa máquina mais rápida.
+
+Custo médio por classe, melhor de 5 execuções (Tabela 3 do artigo). O menor custo de cada coluna está
+em negrito.
+
+| Método | R1 | RC1 | C1 | R2 | RC2 | C2 | Média (56) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| TS-PMR (Pureza et al., 2012) | 15.70 | 16.64 | 11.08 | 3.75 | 4.45 | 3.36 | 9.374 |
+| ILS (Álvarez & Munari, 2016) | 15.34 | 16.59 | 11.08 | 3.63 | 4.31 | 3.36 | 9.247 |
+| LNS (Álvarez & Munari, 2016) | 15.32 | 16.50 | 11.08 | 3.64 | **4.29** | 3.36 | 9.229 |
+| **GRASP + VND (este trabalho)** | **15.19** | **16.37** | 11.08 | **3.48** | 4.31 | 3.36 | **9.156** |
+
+Na média de 5 execuções (Tabela 4 do artigo), o padrão se repete: 9.186 do GRASP + VND contra 9.304
+do LNS e 9.314 do ILS.
+
+- O ganho vem principalmente de **menos veículos**: R1 11,92 contra 12,08 do LNS; R2 2,73 contra 2,91;
+  RC1 12,75 contra 12,88. Na R106, R109 e R110, por exemplo, o GRASP usa um veículo a menos que todos os
+  métodos do artigo.
+- Nas classes C, os resultados coincidem com os da literatura (C1: 827,64; C2: 587,51 de distância média).
+- Na RC2, o resultado empata com o ILS e fica 0,02 acima do LNS no melhor de 5.
+- Na classe R1, que é a única com resultados por instância no artigo, o GRASP + VND contra o ILS tem
+  5 vitórias, 5 empates e 2 derrotas, e contra o LNS tem 5 vitórias, 6 empates e 1 derrota.
+- Os construtivos sozinhos ficam bem atrás: custo médio de 11,52 (inserção mais barata), 10,77
+  (arrependimento) e 15,53 (Clarke & Wright). Uma única passada do VND já leva os três para perto
+  de 9,72–9,76.
+
+Tabelas completas, por instância e por construtivo, estão em `results/resumo_t60.md`. Os dados brutos
+estão em `results/grasp_t60.csv` e `results/constructives.csv`, e as soluções em
+`results/solutions_t60/`.
 
 ## Referências
 
